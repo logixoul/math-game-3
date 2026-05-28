@@ -12,10 +12,6 @@ import {
   QuerySnapshot 
 } from 'firebase/firestore';
 
-// ==========================================
-// 1. Firebase Auth Examples
-// ==========================================
-
 async function loginUser(email: string, pass: string): Promise<void> {
   try {
     const userCredential: UserCredential = await signInWithEmailAndPassword(auth, email, pass);
