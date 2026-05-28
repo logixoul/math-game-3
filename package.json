@@ -14,5 +14,8 @@
     "@biomejs/biome": "^1.9.4",
     "typescript": "^5.8.3",
     "vite": "^8.0.14"
+  },
+  "dependencies": {
+    "firebase": "^12.13.0"
   }
 }
