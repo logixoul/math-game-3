@@ -15,17 +15,22 @@ import {
 import * as ui from './ui';
 import { Prompt } from './Prompt';
 
-ui.pushPrompt(new Prompt(5, 5));
+let currentPrompt: Prompt | null = null;
+
+function pushPrompt(prompt: Prompt) {
+    currentPrompt = prompt;
+    ui.pushPrompt(prompt);
+}
+
+pushPrompt(new Prompt(3, 4));
 
 ui.events.on('answerGiven', ({ answer }) => {
     if (answer === '') {
         ui.respondToUser('not-a-number');
         return;
     }
-    const currentPromptEl = ui.getCurrentPromptElement();
-    if (currentPromptEl === null)
+    if (currentPrompt === null)
         throw new Error("Bug.");
-
-    const isCorrect = answer === currentPromptEl.prompt.expectedAnswer.toString();
+    const isCorrect = answer === currentPrompt.expectedAnswer.toString();
     ui.respondToUser(isCorrect ? 'correct' : 'incorrect');
 });
