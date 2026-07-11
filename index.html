@@ -3,10 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>math-game-3</title>
-    <script type="module" src="/src/main.ts"></script>
+    <title>Таблица за умножение</title>
   </head>
   <body>
-    <h1>English practice</h1>
+    <h1>Тренировка</h1>
+    <section id="login-screen">
+      <button id="login-btn">Влез с Google</button>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <header>
+        <button id="logout-btn">Logout</button>
+      </header>
+    
+      <div id="flashcard">
+        <input type="number" id="answer-input" placeholder="Your answer" />
+        <button id="submit-btn">Submit</button>
+      </div>
+    </section>
+    
+    <ul id="log">
+    </ul>
+    <template id="log-row-template">
+      <li class="log-row" data-expected-answer="">
+        <span class="prompt"></span>
+        <span class="answer"></span>
+      </li>
+    </template>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
