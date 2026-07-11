@@ -1,4 +1,5 @@
 import { Prompt } from "../Prompt";
+import { $ } from '../util';
 
 const elements = {
     logRowTemplate: $('#log-row-template') as HTMLTemplateElement

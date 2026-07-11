@@ -1,6 +1,7 @@
 import mitt from 'mitt';
 import { Prompt } from './Prompt';
 import { PromptElement } from './UIElements/PromptElement';
+import { $ } from './util';
 
 export type ResponseToUser = 'correct' | 'incorrect' | 'not-a-number';
 
