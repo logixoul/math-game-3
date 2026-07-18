@@ -1,6 +1,6 @@
 import mitt from 'mitt';
 import { Prompt } from './Prompt';
-import { PromptElement } from './UIElements/PromptElement';
+import { PromptComponent } from './UIComponents/PromptComponent';
 import { $ } from './util';
 
 export type ResponseToUser = 'correct' | 'incorrect' | 'not-a-number';
@@ -22,12 +22,12 @@ type UiEvents = {
     logoutBtnClicked: void;
 };
 
-let currentPromptEl: PromptElement | null = null;
+let currentPromptEl: PromptComponent | null = null;
 
 export const events = mitt<UiEvents>();
 
 export function pushPrompt(prompt: Prompt) {
-    const promptElement = new PromptElement(prompt);
+    const promptElement = new PromptComponent(prompt);
     elements.log.appendChild(promptElement);
     currentPromptEl = promptElement;
 }

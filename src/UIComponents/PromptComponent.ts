@@ -5,7 +5,7 @@ const elements = {
     logRowTemplate: $('#log-row-template') as HTMLTemplateElement
 };
 
-export class PromptElement extends HTMLElement {
+export class PromptComponent extends HTMLElement {
     public prompt: Prompt;
     public elements: {
         prompt: HTMLElement;
@@ -24,4 +24,4 @@ export class PromptElement extends HTMLElement {
         this.appendChild(templateInstance);
     }
 }
-customElements.define('prompt-element', PromptElement);
+customElements.define('prompt-component', PromptComponent);
