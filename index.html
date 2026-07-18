@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Таблица за умножение</title>
+    <style>
+      .hidden {
+        display: none;
+      }
+      body {
+        font-family: sans-serif;
+      }
+      #log {
+        list-style: none;
+        padding: 0;
+      }
+    </style>
   </head>
   <body>
     <h1>Тренировка</h1>
@@ -11,17 +23,17 @@
       <button id="login-btn">Влез с Google</button>
     </section>
 
-    <section id="game-screen" class="hidden">
+    <section id="game-screen">
       <header>
         <button id="logout-btn">Logout</button>
       </header>
     
-    <ul id="log">
-    </ul>
-      <div id="flashcard">
-        <input type="number" id="answer-input" placeholder="Your answer" />
-        <button id="submit-btn">Submit</button>
-      </div>
+        <ul id="log">
+        </ul>
+        <div id="flashcard">
+            <input type="number" id="answer-input" placeholder="Your answer" />
+            <button id="submit-btn">Submit</button>
+        </div>
     </section>
     
     <template id="log-row-template">

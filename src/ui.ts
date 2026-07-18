@@ -12,24 +12,24 @@ export const elements = {
     scoreDisplay: $('#score-display') as HTMLElement,
     answerInput: $('#answer-input') as HTMLInputElement,
     submitBtn: $('#submit-btn') as HTMLButtonElement,
+    loginBtn: $('#login-btn') as HTMLButtonElement,
+    logoutBtn: $('#logout-btn') as HTMLButtonElement
 };
 
-type Events = {
+type UiEvents = {
     answerGiven: { answer: string };
+    loginBtnClicked: void;
+    logoutBtnClicked: void;
 };
 
 let currentPromptEl: PromptElement | null = null;
 
-export const events = mitt<Events>();
+export const events = mitt<UiEvents>();
 
 export function pushPrompt(prompt: Prompt) {
     const promptElement = new PromptElement(prompt);
     elements.log.appendChild(promptElement);
     currentPromptEl = promptElement;
-}
-
-export function getCurrentPromptElement(): PromptElement | null {
-    return currentPromptEl;
 }
 
 export function respondToUser(response: ResponseToUser) {
@@ -45,6 +45,7 @@ export function respondToUser(response: ResponseToUser) {
 
 function handleSubmit() {
     events.emit('answerGiven', { answer: elements.answerInput.value.trim() });
+    elements.answerInput.value = '';
 }
 
 elements.answerInput?.addEventListener('keydown', (event) => {
@@ -54,4 +55,5 @@ elements.answerInput?.addEventListener('keydown', (event) => {
 });
 
 elements.submitBtn?.addEventListener('click', handleSubmit);
-console.log("UI module loaded");
+elements.loginBtn?.addEventListener('click', () => events.emit('loginBtnClicked'));
+elements.logoutBtn?.addEventListener('click', () => events.emit('logoutBtnClicked'));
